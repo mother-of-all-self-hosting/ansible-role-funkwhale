@@ -120,6 +120,8 @@
       {{
         funkwhale_support_files_result.changed | default(false)
         or funkwhale_container_images_pull_result.changed | default(false)
+        or funkwhale_network_creation_result_ansible_module.changed | default(false)
+        or funkwhale_network_creation_result_command.changed | default(false)
         or funkwhale_systemd_services_result.changed | default(false)
         or funkwhale_container_stale | bool
       }}
