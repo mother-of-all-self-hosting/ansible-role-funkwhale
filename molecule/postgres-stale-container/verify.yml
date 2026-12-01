@@ -59,7 +59,7 @@
       changed_when: false
       loop: "{{ funkwhale_verify_containers }}"
 
-    - name: Change the Funkwhale database password
+    - name: Change the Funkwhale configuration
       ansible.builtin.set_fact:
         funkwhale_database_password: my_changed_database_password
 
