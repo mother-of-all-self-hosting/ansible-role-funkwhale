@@ -244,7 +244,6 @@ funkwhale_api_container_labels_traefik_additional_response_headers: "{{ funkwhal
 funkwhale_api_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': funkwhale_api_http_header_xss_protection} if funkwhale_api_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': funkwhale_api_http_header_content_type_options} if funkwhale_api_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': funkwhale_api_http_header_content_security_policy} if funkwhale_api_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': funkwhale_api_http_header_permissions_policy} if funkwhale_api_http_header_permissions_policy else {})
@@ -280,14 +279,6 @@ funkwhale_api_process_extra_arguments: "{{ funkwhale_api_process_extra_arguments
 funkwhale_api_process_extra_arguments_auto: []
 funkwhale_api_process_extra_arguments_custom: []
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-funkwhale_api_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 funkwhale_api_http_header_content_type_options: nosniff
@@ -298,22 +289,11 @@ funkwhale_api_http_header_content_security_policy: frame-ancestors 'self'
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-funkwhale_api_http_header_permissions_policy: "{{ 'interest-cohort=()' if funkwhale_api_floc_optout_enabled else '' }}"
+funkwhale_api_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 funkwhale_api_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if funkwhale_api_hsts_preload_enabled else '' }}"
-
-# Controls whether to send a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `funkwhale_api_http_header_permissions_policy`
-funkwhale_api_floc_optout_enabled: true
 
 # Controls if HSTS preloading is enabled
 #
@@ -460,7 +440,6 @@ funkwhale_frontend_container_labels_traefik_additional_response_headers: "{{ fun
 funkwhale_frontend_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': funkwhale_frontend_http_header_xss_protection} if funkwhale_frontend_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': funkwhale_frontend_http_header_content_type_options} if funkwhale_frontend_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': funkwhale_frontend_http_header_content_security_policy} if funkwhale_frontend_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': funkwhale_frontend_http_header_permissions_policy} if funkwhale_frontend_http_header_permissions_policy else {})
@@ -492,14 +471,6 @@ funkwhale_frontend_process_extra_arguments: "{{ funkwhale_frontend_process_extra
 funkwhale_frontend_process_extra_arguments_auto: []
 funkwhale_frontend_process_extra_arguments_custom: []
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-funkwhale_frontend_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 funkwhale_frontend_http_header_content_type_options: nosniff
@@ -510,22 +481,11 @@ funkwhale_frontend_http_header_content_security_policy: frame-ancestors 'self'
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-funkwhale_frontend_http_header_permissions_policy: "{{ 'interest-cohort=()' if funkwhale_frontend_floc_optout_enabled else '' }}"
+funkwhale_frontend_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 funkwhale_frontend_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if funkwhale_frontend_hsts_preload_enabled else '' }}"
-
-# Controls whether to send a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `funkwhale_frontend_http_header_permissions_policy`
-funkwhale_frontend_floc_optout_enabled: true
 
 # Controls if HSTS preloading is enabled
 #

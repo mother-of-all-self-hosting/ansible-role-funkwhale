@@ -30,7 +30,11 @@
     - { "old": "funkwhale_account_email_verification_enforce", "new": "funkwhale_api_environment_variables_account_email_verification_enforce" }
     - { "old": "funkwhale_loglevel", "new": "funkwhale_environment_variables_loglevel" }
     - { "old": "funkwhale_api_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "funkwhale_api_http_header_xss_protection", "new": "<removed> (deprecated; use funkwhale_api_http_header_content_security_policy instead)" }
+    - { "old": "funkwhale_api_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
     - { "old": "funkwhale_frontend_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "funkwhale_frontend_http_header_xss_protection", "new": "<removed> (deprecated; use funkwhale_frontend_http_header_content_security_policy instead)" }
+    - { "old": "funkwhale_frontend_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Funkwhale settings not defined
   ansible.builtin.fail:
