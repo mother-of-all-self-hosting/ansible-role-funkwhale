@@ -51,17 +51,31 @@
     - { src: "{{ role_path }}/templates/labels_frontend.j2", dest: "{{ funkwhale_frontend_base_path }}/labels" }
   register: funkwhale_support_files_result
 
-- name: Ensure Funkwhale container images are pulled
+- name: Ensure Funkwhale container images are pulled via community.docker.docker_image_pull
+  when: devture_systemd_docker_base_container_image_pull_method == 'ansible-module'
   community.docker.docker_image_pull:
     name: "{{ item }}"
     pull: always
   with_items:
     - "{{ funkwhale_frontend_container_image }}"
     - "{{ funkwhale_api_container_image }}"
-  register: funkwhale_container_images_pull_result
+  register: funkwhale_container_image_pull_result_ansible_module
   retries: "{{ devture_playbook_help_container_retries_count }}"
   delay: "{{ devture_playbook_help_container_retries_delay }}"
-  until: funkwhale_container_images_pull_result is not failed
+  until: funkwhale_container_image_pull_result_ansible_module is not failed
+
+- name: Ensure Funkwhale container images are pulled via ansible.builtin.command
+  when: devture_systemd_docker_base_container_image_pull_method == 'command'
+  ansible.builtin.command:
+    cmd: "{{ devture_systemd_docker_base_host_command_docker }} pull {{ item }}"
+  with_items:
+    - "{{ funkwhale_frontend_container_image }}"
+    - "{{ funkwhale_api_container_image }}"
+  register: funkwhale_container_image_pull_result_command
+  retries: "{{ devture_playbook_help_container_retries_count }}"
+  delay: "{{ devture_playbook_help_container_retries_delay }}"
+  until: funkwhale_container_image_pull_result_command is not failed
+  changed_when: "'Downloaded newer image' in funkwhale_container_image_pull_result_command.stdout"
 
 - name: Run if 'host' network is not specified to be used
   when: funkwhale_container_network != 'host'
@@ -119,7 +133,8 @@
     funkwhale_restart_necessary: >-
       {{
         funkwhale_support_files_result.changed | default(false)
-        or funkwhale_container_images_pull_result.changed | default(false)
+        or funkwhale_container_image_pull_result_ansible_module.changed | default(false)
+        or funkwhale_container_image_pull_result_command.changed | default(false)
         or funkwhale_network_creation_result_ansible_module.changed | default(false)
         or funkwhale_network_creation_result_command.changed | default(false)
         or funkwhale_systemd_services_result.changed | default(false)
